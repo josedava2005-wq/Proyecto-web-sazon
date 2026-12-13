@@ -10,4 +10,14 @@ export const nutricionService = {
       throw error
     }
   },
+
+  async getMetasDiarias() {
+    try {
+      const response = await axiosClient.get('/nutricion/metas')
+      return response.data
+    } catch (error) {
+      console.error('Error consultando metas nutricionales diarias', error)
+      throw error
+    }
+  },
 }

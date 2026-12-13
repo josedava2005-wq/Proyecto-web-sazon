@@ -1,0 +1,74 @@
+.nutricion-semaforo-lista {
+  display: grid;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.nutricion-semaforo-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-header-border);
+  border-left-width: var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+.nutricion-semaforo-luz {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.nutricion-semaforo-detalle {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.nutricion-semaforo-estado {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.nutricion-semaforo-ok {
+  border-left-color: var(--color-primary-light);
+}
+
+.nutricion-semaforo-ok .nutricion-semaforo-luz {
+  background: var(--color-primary-light);
+}
+
+.nutricion-semaforo-alerta {
+  background: var(--color-bg-secondary);
+}
+
+.nutricion-semaforo-moderado {
+  border-left-color: var(--color-support-yellow);
+}
+
+.nutricion-semaforo-moderado .nutricion-semaforo-luz {
+  background: var(--color-support-yellow);
+}
+
+.nutricion-semaforo-alto {
+  border-left-color: var(--color-danger);
+}
+
+.nutricion-semaforo-alto .nutricion-semaforo-luz {
+  background: var(--color-danger);
+}
+
+@media (min-width: 768px) {
+  .nutricion-semaforo-item {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nutricion-semaforo-estado {
+    grid-column: auto;
+  }
+}

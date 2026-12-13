@@ -1,0 +1,24 @@
+.nutricion-aviso-lista {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.nutricion-aviso-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: color-mix(in srgb, var(--color-support-yellow) 25%, var(--color-surface));
+  border: 1px solid var(--color-support-yellow);
+  border-left: var(--space-xs) solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.nutricion-aviso-icono {
+  color: var(--color-danger);
+  font-size: var(--text-xl);
+  line-height: 1;
+}

@@ -1,0 +1,38 @@
+.perfil {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-md);
+}
+
+.listaChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.listaChips > li {
+  max-width: 100%;
+}
+
+.nutricion-perfil-chip {
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-md);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-sm);
+}
+
+.activo {
+  border-color: var(--color-green-night);
+  background: var(--color-green-night);
+  color: var(--color-surface);
+  font-weight: 600;
+}

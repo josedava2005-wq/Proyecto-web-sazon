@@ -1,0 +1,496 @@
+.tarjeta {
+  display: grid;
+  gap: var(--space-lg);
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.encabezado {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.encabezado span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contenido,
+.resumen,
+.valores {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.valores {
+  gap: var(--space-md);
+}
+
+.tarjeta .subtitulo,
+.porciones legend {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-green-night);
+}
+
+.calorias {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--color-primary), var(--color-hero-bg));
+  box-shadow: var(--shadow-md);
+  color: var(--color-sidebar-text);
+}
+
+.caloriasTexto {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.caloriasEtiqueta {
+  font-size: var(--text-sm);
+}
+
+.caloriasValor {
+  font-family: var(--font-display);
+  font-size: calc(var(--text-3xl) * 1.6);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.anillo {
+  position: relative;
+  flex: none;
+  width: 6rem;
+}
+
+.anillo circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.anillo .anilloFondo {
+  stroke: color-mix(in srgb, var(--color-sidebar-text) 18%, transparent);
+}
+
+.anillo .anilloValor {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--transition-normal);
+}
+
+.anilloTexto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.anilloTexto strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+}
+
+.anilloTexto small {
+  font-size: var(--text-xs);
+}
+
+.selector {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.porciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  min-width: 0;
+  border: 0;
+}
+
+.porciones legend {
+  margin-bottom: var(--space-sm);
+}
+
+.porcion {
+  position: relative;
+  display: grid;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.porcion input {
+  position: absolute;
+  opacity: 0;
+}
+
+.porcionTexto {
+  display: grid;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.porcionTexto small {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.porcion:hover .porcionTexto {
+  border-color: var(--color-primary-light);
+}
+
+.porcion input:checked + .porcionTexto {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
+  box-shadow: 0 0 0 1px var(--color-accent);
+  color: var(--color-green-night);
+}
+
+.porcion input:checked + .porcionTexto small {
+  color: var(--color-text);
+}
+
+.porcion input:focus-visible + .porcionTexto {
+  outline: 2px solid var(--color-green-night);
+  outline-offset: 3px;
+}
+
+.campoGramos {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.campoGramos label {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.campoGramos input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-main);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.campoGramos input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.textoError {
+  font-weight: 600;
+}
+
+.distribucion,
+.alergenos {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.barraEnergia {
+  width: 100%;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+}
+
+.proteinas {
+  background: var(--color-primary-light);
+  fill: var(--color-primary-light);
+}
+
+.carbohidratos {
+  background: var(--color-accent);
+  fill: var(--color-accent);
+}
+
+.grasas {
+  background: var(--color-water-green);
+  fill: var(--color-water-green);
+}
+
+.leyenda {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.leyenda li {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.leyenda strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.macroNombre {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.punto {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.alergenos {
+  gap: var(--space-sm);
+}
+
+.alergenos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.alergenos li {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.nutricion-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.nutricion-tabla th,
+.nutricion-tabla td {
+  padding: 0.625rem var(--space-sm);
+  border-bottom: 1px solid var(--color-header-border);
+}
+
+.nutricion-tabla thead th {
+  padding-top: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.nutricion-tabla tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.nutricion-tabla tbody tr:hover {
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.nutricion-tabla .nombre {
+  font-weight: 600;
+}
+
+.nutricion-tabla .detalle {
+  padding-left: var(--space-lg);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.nutricion-tabla .numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nutricion-tabla td.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+.valorDiario {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  font-weight: 600;
+}
+
+.barra {
+  display: none;
+  width: 100%;
+  height: 0.375rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+}
+
+.barra::-webkit-progress-bar {
+  background: var(--color-bg-secondary);
+}
+
+.barra::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-accent));
+  transition: width var(--transition-normal);
+}
+
+.barra::-moz-progress-bar {
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-accent));
+}
+
+.nutricion-tabla .grupo {
+  padding: var(--space-md) 0 var(--space-sm);
+  border-bottom: 0;
+}
+
+.nutricion-tabla tbody tr:has(.grupo):hover {
+  background: none;
+}
+
+.desplegar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-md);
+  color: var(--color-green-night);
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: border-color var(--transition-fast);
+}
+
+.desplegar:hover {
+  border-color: var(--color-primary-light);
+}
+
+.desplegar:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.nota {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+}
+
+.boton {
+  padding: 0.75rem var(--space-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-sidebar-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.boton:hover:enabled {
+  background: var(--color-hero-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.boton.botonGuardado {
+  border-color: var(--color-green-night);
+  background: transparent;
+  color: var(--color-green-night);
+}
+
+.boton.botonGuardado:hover:enabled {
+  background: var(--color-bg-secondary);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .tarjeta {
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+
+  .anillo {
+    width: 7rem;
+  }
+
+  .barra {
+    display: block;
+    width: 8rem;
+  }
+
+  .valorDiario span {
+    min-width: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contenido {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta * {
+    transition: none;
+  }
+}

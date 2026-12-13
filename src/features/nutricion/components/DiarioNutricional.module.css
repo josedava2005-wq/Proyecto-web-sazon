@@ -1,0 +1,24 @@
+.diario{display:grid;gap:var(--space-lg);padding:var(--space-lg);background:var(--color-surface);border:1px solid var(--color-header-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.encabezado,.encabezado>div,.resumen,.macro,.comida,.alimento{display:grid;gap:var(--space-sm)}
+.encabezado{grid-template-columns:1fr auto;align-items:start;gap:var(--space-md)}
+.encabezado p,.vacio,.nota{color:var(--color-text-muted);font-size:var(--text-sm)}
+.encabezado label,.selectorComida,.alimento label{display:grid;gap:var(--space-xs);font-size:var(--text-sm);font-weight:600}
+.encabezado input,.selectorComida select,.alimento input{min-width:0;padding:var(--space-sm);border:1px solid var(--color-header-border);border-radius:var(--radius-sm);background:var(--color-bg-main)}
+.resumen{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-md);padding:var(--space-md);background:var(--color-bg-secondary);border-radius:var(--radius-md)}
+.resumen>div{display:grid;gap:var(--space-xs)}
+.resumen strong{font-size:var(--text-lg);color:var(--color-green-night)}
+.progreso{height:.65rem;overflow:hidden;border-radius:var(--radius-full);background:var(--color-bg-main)}
+.progreso span{display:block;height:100%;border-radius:inherit;background:var(--color-accent);transition:width var(--transition-normal)}
+.proteinas span{background:var(--color-primary-light)}.carbohidratos span{background:var(--color-water-green)}.grasas span{background:var(--color-hero-bg)}
+.macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-md)}
+.macro{padding:var(--space-md);border:1px solid var(--color-header-border);border-radius:var(--radius-sm)}
+.macro>div:first-child,.comida h3,.alimento>div{display:flex;justify-content:space-between;gap:var(--space-sm)}
+.macro small,.alimento small{color:var(--color-text-muted)}
+.comida{padding-top:var(--space-md);border-top:1px solid var(--color-header-border)}
+.comida h3 span{font-weight:400;font-size:var(--text-sm)}
+.alimento{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;padding:var(--space-sm);border:1px solid var(--color-header-border);border-radius:var(--radius-sm)}
+.alimento>div{grid-column:1/-1}
+.alimento small{grid-column:1/-1}
+.alimento button{color:var(--color-danger);text-decoration:underline}
+@media(max-width:600px){.encabezado{grid-template-columns:1fr}.alimento{grid-template-columns:1fr 1fr}.alimento>div,.alimento small{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.progreso span{transition:none}}
