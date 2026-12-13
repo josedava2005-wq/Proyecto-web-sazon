@@ -1,12 +1,17 @@
 const CLAVE_CONFIGURACION = 'sazon.nutricion.configuracion'
 
+function claveConfiguracion(userId) {
+  return `${CLAVE_CONFIGURACION}.${encodeURIComponent(userId || 'invitado')}`
+}
+
 export const configuracionNutricionalService = {
-  async obtenerConfiguracion() {
-    const guardada = sessionStorage.getItem(CLAVE_CONFIGURACION)
+  async obtenerConfiguracion(userId) {
+    const guardada = localStorage.getItem(claveConfiguracion(userId))
     return guardada === null ? null : JSON.parse(guardada)
   },
 
-  async guardarConfiguracion(configuracion) {
-    sessionStorage.setItem(CLAVE_CONFIGURACION, JSON.stringify(configuracion))
+  async guardarConfiguracion(configuracion, userId) {
+    localStorage.setItem(claveConfiguracion(userId), JSON.stringify(configuracion))
+    window.dispatchEvent(new CustomEvent('nutricion:configuracion-actualizada', { detail: { userId, configuracion } }))
   },
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
-import { calcularPorcentajeDiario, escalarValor, formatearNumero } from '../../utils/formatoNutricional'
+import { calcularPorcentajeDiario, escalarValor } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
 import ResumenCalorias from './ResumenCalorias'
@@ -14,10 +14,14 @@ export default function DetalleNutricional({
   nutrientes = [],
   micronutrientes = [],
   alergenos = [],
+  nombreReceta,
+  onAgregar,
 }) {
   const [verMicronutrientes, setVerMicronutrientes] = useState(false)
+  const [agregado, setAgregado] = useState(false)
+  const ultimoRegistro = useRef(0)
   const seleccion = usePorcionNutricional(porcion, opcionesPorcion)
-  const { factor, gramos, errorGramos, estaGuardada } = seleccion
+  const { factor, gramos, errorGramos } = seleccion
   const calorias = escalarValor(energia.valor, factor)
 
   return (
@@ -41,12 +45,26 @@ export default function DetalleNutricional({
 
         <button
           type="button"
-          className={`${styles.boton} ${estaGuardada ? styles.botonGuardado : ''}`}
-          aria-pressed={estaGuardada}
-          disabled={Boolean(errorGramos)}
-          onClick={seleccion.alternarGuardada}
+          className={styles.boton}
+          disabled={Boolean(errorGramos) || agregado}
+          onClick={() => {
+            if (Date.now() - ultimoRegistro.current < 700) return
+            ultimoRegistro.current = Date.now()
+            onAgregar?.({
+            nombre: nombreReceta,
+            gramos,
+            gramosBase: porcion.gramos,
+            energia: calorias,
+            energiaBase: energia.valor,
+            nutrientes: nutrientes.map((nutriente) => ({ ...nutriente, valor: escalarValor(nutriente.valor, factor), valorBase: nutriente.valor })),
+            nutrientesBase: nutrientes.map((nutriente) => ({ ...nutriente, valorBase: nutriente.valor })),
+            porcionId: seleccion.porcionId,
+            })
+            setAgregado(true)
+            window.setTimeout(() => setAgregado(false), 700)
+          }}
         >
-          {estaGuardada ? '✓ Porción guardada · Quitar' : 'Guardar esta porción'}
+          {agregado ? 'Agregado a mi día' : 'Agregar a mi día'}
         </button>
 
         <DistribucionEnergia nutrientes={nutrientes} />
@@ -110,7 +128,7 @@ export default function DetalleNutricional({
         </table>
 
         <small className={styles.nota}>
-          * Porcentaje del valor diario para una dieta de {formatearNumero(energia.valorDiario)} kcal. Porción base:{' '}
+          * Los porcentajes usan valores diarios de referencia del catálogo. Porción base:{' '}
           {porcion.descripcion} ({porcion.gramos} g).
         </small>
       </div>

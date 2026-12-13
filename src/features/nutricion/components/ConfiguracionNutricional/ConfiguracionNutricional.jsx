@@ -11,6 +11,9 @@ export default function ConfiguracionNutricional() {
 
     await guardarConfiguracion({
       caloriasObjetivo: Number(datos.get('caloriasObjetivo')),
+      proteinasObjetivo: datos.get('proteinasObjetivo') ? Number(datos.get('proteinasObjetivo')) : null,
+      carbohidratosObjetivo: datos.get('carbohidratosObjetivo') ? Number(datos.get('carbohidratosObjetivo')) : null,
+      grasasObjetivo: datos.get('grasasObjetivo') ? Number(datos.get('grasasObjetivo')) : null,
       restriccionesDetalladas: String(datos.get('restriccionesDetalladas')).trim(),
     })
   }
@@ -37,6 +40,15 @@ export default function ConfiguracionNutricional() {
               required
               defaultValue={configuracion?.caloriasObjetivo}
             />
+
+            <label htmlFor="proteinas-objetivo">Meta diaria de proteínas (g)</label>
+            <input id="proteinas-objetivo" name="proteinasObjetivo" type="number" min="1" max="1000" step="1" defaultValue={configuracion?.proteinasObjetivo ?? ''} />
+
+            <label htmlFor="carbohidratos-objetivo">Meta diaria de carbohidratos (g)</label>
+            <input id="carbohidratos-objetivo" name="carbohidratosObjetivo" type="number" min="1" max="2000" step="1" defaultValue={configuracion?.carbohidratosObjetivo ?? ''} />
+
+            <label htmlFor="grasas-objetivo">Meta diaria de grasas (g)</label>
+            <input id="grasas-objetivo" name="grasasObjetivo" type="number" min="1" max="1000" step="1" defaultValue={configuracion?.grasasObjetivo ?? ''} />
 
             <label htmlFor="restricciones-detalladas">Restricciones detalladas (opcional)</label>
             <textarea

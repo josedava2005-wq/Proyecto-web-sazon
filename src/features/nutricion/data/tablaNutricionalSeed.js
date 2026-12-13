@@ -1,3 +1,6 @@
+// Valores diarios generales según FDA 21 CFR 101.9, para etiquetado adulto con referencia de 2.000 kcal.
+// No representan metas personalizadas. La FDA no establece %VD para grasas trans ni azúcares totales.
+// Fuente: https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels
 export const NUTRIENTES = [
   { id: 'proteinas', nombre: 'Proteínas', unidad: 'g', valorDiario: 50 },
   { id: 'grasa-total', nombre: 'Grasa total', unidad: 'g', valorDiario: 78 },

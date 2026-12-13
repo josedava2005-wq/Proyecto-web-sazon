@@ -17,9 +17,6 @@ export const perfilAlimentarioService = {
 
   async actualizarPerfilAlimentario(restricciones) {
     sessionStorage.setItem(CLAVE_PERFIL, JSON.stringify(restricciones));
-  },
-  async actualizarPerfilAlimentario(restricciones) {
-    sessionStorage.setItem(CLAVE_PERFIL, JSON.stringify(restricciones));
     notificarPerfilActualizado();
   },
 };

@@ -1,7 +1,6 @@
 import { INFORMACION_NUTRICIONAL, MICRONUTRIENTES, NUTRIENTES } from '../data/tablaNutricionalSeed'
 
 const CLAVE_PORCION = 'sazon.nutricion.porcion'
-const CALORIAS_DIARIAS = 2000
 
 const OPCIONES_PORCION = [
   { id: 'media', etiqueta: '½ porción', factor: 0.5 },
@@ -23,7 +22,7 @@ function construirTabla({ id, nombreReceta, porcion, energia, valores, alergenos
     nombreReceta,
     porcion: { ...porcion },
     opcionesPorcion: calcularOpciones(porcion.gramos),
-    energia: { valor: energia, unidad: 'kcal', valorDiario: CALORIAS_DIARIAS },
+    energia: { valor: energia, unidad: 'kcal', valorDiario: null },
     nutrientes: combinarValores(NUTRIENTES, valores),
     micronutrientes: combinarValores(MICRONUTRIENTES, valores),
     alergenos: [...alergenos],
